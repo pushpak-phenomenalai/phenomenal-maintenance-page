@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Maintenance - PhenomenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #161414;
+            --text-color: #ffffff;
+            --accent-color: #ED2024;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Ambient Background Glow */
+        .glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(237, 32, 36, 0.12) 0%, rgba(22, 20, 20, 0) 60%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse 6s infinite ease-in-out;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 3rem 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Logo Styling */
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        h1 .highlight {
+            color: var(--accent-color);
+            display: block;
+            font-size: 3.5rem;
+            margin-top: 0.25rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 90%;
+        }
+
+        /* Progress Bar */
+        .loader-container {
+            width: 100%;
+            max-width: 240px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            margin: 0 auto 2.5rem auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 30%;
+            border-radius: 99px;
+            position: absolute;
+            left: -30%;
+            animation: load 2s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(237, 32, 36, 0.6);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(237, 32, 36, 0.08);
+            border: 1px solid rgba(237, 32, 36, 0.2);
+            color: #ff4d4d;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            background-color: currentColor;
+            border-radius: 50%;
+            box-shadow: 0 0 8px currentColor;
+            animation: blink 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes load {
+            0% { left: -30%; width: 30%; }
+            50% { left: 30%; width: 50%; }
+            100% { left: 100%; width: 30%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-entry {
+            animation: fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .container { padding: 2.5rem 1.5rem; }
+            h1 { font-size: 2.25rem; }
+            h1 .highlight { font-size: 2.75rem; }
+            p { font-size: 1rem; }
+            .logo { font-size: 1.75rem; margin-bottom: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div class="container animate-entry">
+        <!-- Logo -->
+        <div class="logo animate-entry delay-1">
+            phenomen<span>ai</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="animate-entry delay-2">
+            Something <br>
+            <span class="highlight">Phenomenal</span>
+            Is Coming
+        </h1>
+
+        <!-- Subtext -->
+        <p class="animate-entry delay-3">
+            Our servers are currently undergoing scheduled maintenance and system upgrades to bring you a smoother, faster, and more creative experience.
+        </p>
+
+        <!-- Loading Indicator -->
+        <div class="loader-container animate-entry delay-4">
+            <div class="loader-bar"></div>
+        </div>
+
+        <!-- Status Badge -->
+        <div class="animate-entry delay-4">
+            <span class="badge">Maintenance & Update In Progress</span>
+        </div>
+    </div>
+
+</body>
+</html>
